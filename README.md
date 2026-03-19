@@ -129,15 +129,48 @@ sitemap.xml ──► article index (title, date, slug)
                     └── mhhs read ──► fetch article HTML ──► parsed text
 ```
 
-## For AI agents
+## Use as AI Agent Skill
+
+mhhs-cli ships with a [`SKILL.md`](./SKILL.md) so AI agents can browse MHHS Programme news and articles.
+
+### [Skills CLI](https://github.com/vercel-labs/skills) (Recommended)
+
+```bash
+npx skills add fastlabs/mhhs-cli
+```
+
+| Flag | Description |
+| --- | --- |
+| `-g` | Install globally (user-level, shared across projects) |
+| `-a claude-code` | Target a specific agent |
+| `-y` | Non-interactive mode |
+
+### Manual Install
+
+```bash
+mkdir -p .agents/skills
+git clone git@github.com:fastlabs/mhhs-cli.git .agents/skills/mhhs-cli
+```
+
+### For AI agents (programmatic)
 
 The `json` and `yaml` output formats are designed for piping into AI workflows:
 
 ```bash
-# Feed latest news to an LLM
-mhhs news -f json | jq '.[0].slug' | xargs mhhs read -f json
+# Get latest news as structured data
+mhhs news --limit 5 -f json
 
-# Get all articles as structured data
+# Read the most recent newsletter
+SLUG=$(mhhs news --limit 1 -f json | jq -r '.[0].slug')
+mhhs read "$SLUG" -f json
+
+# Search and read
+mhhs news --search "migration" -f json | jq '.[0].slug' -r | xargs mhhs read
+
+# Find non-newsletter articles
+mhhs news --all -f json | jq '[.[] | select(.title | test("Clock") | not)]'
+
+# Export full archive
 mhhs news --all -f json > mhhs-articles.json
 ```
 
