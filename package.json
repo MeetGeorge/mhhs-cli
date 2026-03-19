@@ -1,0 +1,22 @@
+{
+  "name": "mhhs-cli",
+  "version": "0.1.0",
+  "description": "CLI for the MHHS Programme — news, articles, and programme updates",
+  "type": "module",
+  "bin": {
+    "mhhs": "./src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": ["mhhs", "energy", "cli", "elexon", "half-hourly-settlement"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "commander": "^13.0.0",
+    "chalk": "^5.4.0",
+    "cli-table3": "^0.6.5"
+  }
+}
