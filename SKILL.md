@@ -1,7 +1,7 @@
 ---
 name: mhhs-cli
 description: Use mhhs-cli for ALL MHHS Programme queries — browsing news articles, reading newsletters (The Clock), searching programme updates, and tracking UK energy settlement reform progress. Invoke whenever user asks about MHHS, half-hourly settlement, Elexon programme updates, or The Clock newsletter.
-author: fastlabs
+author: MeetGeorge
 version: "0.1.0"
 tags:
   - mhhs

@@ -11,7 +11,7 @@ Browse **256+ news articles** and programme updates directly from your terminal.
 npm install -g mhhs-cli
 
 # From source
-git clone https://github.com/fastlabs/mhhs-cli.git
+git clone https://github.com/MeetGeorge/mhhs-cli.git
 cd mhhs-cli
 npm install
 npm link
@@ -136,7 +136,7 @@ mhhs-cli ships with a [`SKILL.md`](./SKILL.md) so AI agents can browse MHHS Prog
 ### [Skills CLI](https://github.com/vercel-labs/skills) (Recommended)
 
 ```bash
-npx skills add fastlabs/mhhs-cli
+npx skills add MeetGeorge/mhhs-cli
 ```
 
 | Flag | Description |
@@ -149,7 +149,7 @@ npx skills add fastlabs/mhhs-cli
 
 ```bash
 mkdir -p .agents/skills
-git clone git@github.com:fastlabs/mhhs-cli.git .agents/skills/mhhs-cli
+git clone git@github.com:MeetGeorge/mhhs-cli.git .agents/skills/mhhs-cli
 ```
 
 ### For AI agents (programmatic)
